@@ -139,6 +139,14 @@ const configParsers = {
 
 		return parsed;
 	},
+	'commit-timeout'(timeout?: string) {
+		if (!timeout) {
+			return 10000;
+		}
+		parseAssert('commit-timeout', /^\d+$/.test(timeout), 'Must be an integer');
+		// 0 disables the timeout, for slow pre-commit hooks
+		return Number(timeout);
+	},
 	'max-length'(maxLength?: string) {
 		if (!maxLength) {
 			return 72;

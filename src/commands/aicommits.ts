@@ -246,7 +246,7 @@ export default async (
 			await execa('git', ['commit', ...commitArgs, ...rawArgv], {
 				stdio: 'inherit',
 				cleanup: true,
-				timeout: 10000,
+				timeout: config['commit-timeout'],
 			});
 			outro(`${green('✔')} Successfully committed!`);
 		} catch (error: any) {
@@ -257,13 +257,13 @@ export default async (
 					outro(
 						`${yellow(
 							'⚠'
-						)} Commit timed out after 10 seconds. Message copied to clipboard.`
+						)} Commit timed out after ${config['commit-timeout'] / 1000} seconds (set commit-timeout=0 to disable). Message copied to clipboard.`
 					);
 				} else {
 					outro(
 						`${yellow(
 							'⚠'
-						)} Commit timed out after 10 seconds. Could not copy to clipboard.`
+						)} Commit timed out after ${config['commit-timeout'] / 1000} seconds (set commit-timeout=0 to disable). Could not copy to clipboard.`
 					);
 				}
 				return;

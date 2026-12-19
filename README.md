@@ -411,6 +411,18 @@ Together AI and local providers.
 aicommits config set timeout=20000 # 20s
 ```
 
+#### commit-timeout
+
+How long `git commit` (including your pre-commit hooks) may run before aicommits
+stops it and copies the message to the clipboard, in milliseconds. `0` disables
+the timeout.
+
+Default: `10000` (10 seconds)
+
+```sh
+aicommits config set commit-timeout=0 # no limit, for slow hooks
+```
+
 #### max-length
 
 The preferred character length of the generated commit subject. This guides the

@@ -86,6 +86,25 @@ export default testSuite(({ describe }) => {
 			expect(stdout).toBe('type=subject+body');
 		});
 
+		await describe('commit-timeout', ({ test }) => {
+			test('must be an integer', async () => {
+				const { stderr } = await aicommits(
+					['config', 'set', 'commit-timeout=abc'],
+					{ reject: false }
+				);
+				expect(stderr).toMatch('Must be an integer');
+			});
+
+			test('defaults to 10000 and accepts 0', async () => {
+				const defaultConfig = await aicommits(['config', 'get', 'commit-timeout']);
+				expect(defaultConfig.stdout).toBe('commit-timeout=10000');
+
+				await aicommits(['config', 'set', 'commit-timeout=0']);
+				const get = await aicommits(['config', 'get', 'commit-timeout']);
+				expect(get.stdout).toBe('commit-timeout=0');
+			});
+		});
+
 		await describe('max-length', ({ test }) => {
 			test('must be an integer', async () => {
 				const { stderr } = await aicommits(
